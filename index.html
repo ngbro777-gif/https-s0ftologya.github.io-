@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>s0fтология — софты, мануалы, розыгрыши</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0a0c0e;
+            color: #e0e4e8;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #222a33;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #B22222;
+        }
+
+        .nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #b0b8c0;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .nav a:hover {
+            color: #DC143C;
+        }
+
+        .tg-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tg-link {
+            background: #1a232c;
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            border: 1px solid #2f3a45;
+            transition: 0.2s;
+        }
+
+        .tg-link:hover {
+            border-color: #B22222;
+            box-shadow: 0 0 10px rgba(180, 40, 40, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Главный блок */
+        .hero {
+            background: #11181f;
+            padding: 50px 40px;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            border: 1px solid #2a333d;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #B22222;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #b0b8c0;
+            max-width: 800px;
+        }
+
+        /* Заголовки разделов */
+        .section-title {
+            font-size: 32px;
+            font-weight: 500;
+            margin: 40px 0 25px;
+            border-left: 5px solid #B22222;
+            padding-left: 20px;
+        }
+
+        /* Сетка для софтов */
+        .softs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .soft-card {
+            background: #121a22;
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid #2a343f;
+            transition: 0.2s;
+        }
+
+        .soft-card:hover {
+            border-color: #B22222;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(180, 0, 0, 0.2);
+            background: #17212b;
+        }
+
+        .soft-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .soft-card p {
+            color: #b0b8c0;
+            margin-bottom: 20px;
+        }
+
+        .soft-link {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid #B22222;
+            border-radius: 40px;
+            color: #DC143C;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .soft-link:hover {
+            background: #8B0000;
+            color: white;
+            box-shadow: 0 0 12px #B22222;
+        }
+
+        /* Мануалы */
+        .manual-item {
+            background: #121a22;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            border-left: 5px solid #8B0000;
+            transition: 0.2s;
+        }
+
+        .manual-item:hover {
+            border-left-width: 8px;
+            border-color: #DC143C;
+            background: #17212b;
+        }
+
+        .manual-item h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .manual-item p {
+            color: #b0b8c0;
+        }
+
+        /* Розыгрыши */
+        .giveaway-item {
+            background: #121a22;
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #8B0000;
+        }
+
+        .giveaway-badge {
+            background: #8B0000;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .giveaway-item h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        /* Админка */
+        .admin-section {
+            background: #10161e;
+            border-radius: 40px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 2px dashed #B22222;
+        }
+
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px 0 30px;
+        }
+
+        .admin-form input,
+        .admin-form textarea {
+            background: #1f2a33;
+            border: 1px solid #3a4654;
+            padding: 15px 20px;
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .admin-form textarea {
+            border-radius: 25px;
+            resize: vertical;
+        }
+
+        .admin-form button {
+            background: #8B0000;
+            border: none;
+            padding: 15px;
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .admin-form button:hover {
+            background: #B22222;
+            box-shadow: 0 0 15px #DC143C;
+        }
+
+        .admin-login {
+            max-width: 400px;
+            background: #131c26;
+            padding: 30px;
+            border-radius: 40px;
+            margin: 20px 0;
+        }
+
+        .admin-login input {
+            width: 100%;
+            padding: 15px;
+            background: #1f2f3c;
+            border: 1px solid #B22222;
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .admin-login button {
+            width: 100%;
+            padding: 15px;
+            background: #8B0000;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-login button:hover {
+            background: #B22222;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: 1px solid #DC143C;
+            color: #DC143C;
+            padding: 5px 15px;
+            border-radius: 40px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #8B0000;
+            color: white;
+        }
+
+        .admin-item {
+            background: #1c2733;
+            padding: 15px 20px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #222a33;
+            margin-top: 50px;
+            color: #888;
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                align-items: start;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <div class="logo">s0f<span>тология</span></div>
+            <div class="nav">
+                <a href="#about">о проекте</a>
+                <a href="#softs">софты</a>
+                <a href="#manuals">мануалы</a>
+                <a href="#giveaways">розыгрыши</a>
+                <a href="#admin">админка</a>
+            </div>
+            <div class="tg-links">
+                <a href="#" class="tg-link">📨 канал</a>
+                <a href="#" class="tg-link">💬 чат</a>
+            </div>
+        </div>
+
+        <!-- Главный экран -->
+        <div class="hero" id="about">
+            <h1>s0f<span>тология</span></h1>
+            <p>Пробив, софты, мануалы и закрытые розыгрыши. Здесь собраны инструменты для анализа данных, инструкции от практиков и конкурсы с реальными призами. Минимализм, никакой воды.</p>
+        </div>
+
+        <!-- Софты -->
+        <h2 class="section-title" id="softs">Софты для пробива</h2>
+        <div id="softsContainer" class="softs-grid">
+            <!-- карточки будут подгружены скриптом -->
+        </div>
+
+        <!-- Мануалы -->
+        <h2 class="section-title" id="manuals">Мануалы</h2>
+        <div id="manualsContainer">
+            <!-- мануалы будут подгружены скриптом -->
+        </div>
+
+        <!-- Розыгрыши -->
+        <h2 class="section-title" id="giveaways">Розыгрыши</h2>
+        <div id="giveawaysContainer">
+            <!-- розыгрыши будут подгружены скриптом -->
+        </div>
+
+        <!-- Админка -->
+        <h2 class="section-title" id="admin">Управление</h2>
+        <div id="adminLogin">
+            <div class="admin-login">
+                <input type="password" id="adminPass" placeholder="пароль">
+                <button id="loginBtn">войти</button>
+            </div>
+        </div>
+
+        <div id="adminPanel" style="display: none;">
+            <div class="admin-section">
+                <h3 style="font-size: 28px; color: #DC143C; margin-bottom: 25px;">➕ Добавить софт</h3>
+                <div class="admin-form">
+                    <input type="text" id="softName" placeholder="название">
+                    <textarea id="softDesc" placeholder="описание" rows="2"></textarea>
+                    <input type="text" id="softLink" placeholder="ссылка">
+                    <button id="addSoftBtn">добавить софт</button>
+                </div>
+
+                <h3 style="font-size: 24px; margin: 30px 0 15px;">📋 Список софтов</h3>
+                <div id="softsAdminList"></div>
+
+                <h3 style="font-size: 28px; margin: 40px 0 25px; color: #DC143C;">📘 Добавить мануал</h3>
+                <div class="admin-form">
+                    <input type="text" id="manualTitle" placeholder="название мануала">
+                    <textarea id="manualText" placeholder="текст или ссылка" rows="2"></textarea>
+                    <button id="addManualBtn">добавить мануал</button>
+                </div>
+
+                <h3 style="font-size: 24px; margin: 30px 0 15px;">📋 Список мануалов</h3>
+                <div id="manualsAdminList"></div>
+
+                <h3 style="font-size: 28px; margin: 40px 0 25px; color: #DC143C;">🎁 Добавить розыгрыш</h3>
+                <div class="admin-form">
+                    <input type="text" id="giftTitle" placeholder="название розыгрыша">
+                    <textarea id="giftDesc" placeholder="описание" rows="2"></textarea>
+                    <button id="addGiftBtn">добавить розыгрыш</button>
+                </div>
+
+                <h3 style="font-size: 24px; margin: 30px 0 15px;">📋 Список розыгрышей</h3>
+                <div id="giftsAdminList"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            s0fтология — просто инструменты
+        </div>
+    </div>
+
+    <script>
+        // Начальные данные
+        const defaultSofts = [
+            { name: 'PROBE v2', desc: 'Поиск по утечкам, номерам, соцсетям', link: '#' },
+            { name: 'GEO·eye', desc: 'Геолокация по IP, OSINT инструмент', link: '#' },
+            { name: 'DUMP·SCAN', desc: 'Сканер открытых баз данных', link: '#' }
+        ];
+
+        const defaultManuals = [
+            { title: 'Базовый пробив по номеру', text: 'Используй GetContact + боты + открытые базы. Подробнее в чате.' },
+            { title: 'Определение локации по фото', text: 'Exif данные, обратный поиск, анализ теней.' }
+        ];
+
+        const defaultGiveaways = [
+            { title: '🔴 PROBE v2 лицензия', desc: 'До 25 марта. Приз — доступ на 6 месяцев.' },
+            { title: '⚡ Архивный розыгрыш', desc: 'Закончен. Победитель: @gothbreach' }
+        ];
+
+        // Загрузка из localStorage
+        function loadSofts() {
+            let data = localStorage.getItem('softs');
+            if (data) return JSON.parse(data);
+            else {
+                localStorage.setItem('softs', JSON.stringify(defaultSofts));
+                return defaultSofts;
+            }
+        }
+
+        function loadManuals() {
+            let data = localStorage.getItem('manuals');
+            if (data) return JSON.parse(data);
+            else {
+                localStorage.setItem('manuals', JSON.stringify(defaultManuals));
+                return defaultManuals;
+            }
+        }
+
+        function loadGiveaways() {
+            let data = localStorage.getItem('giveaways');
+            if (data) return JSON.parse(data);
+            else {
+                localStorage.setItem('giveaways', JSON.stringify(defaultGiveaways));
+                return defaultGiveaways;
+            }
+        }
+
+        // Сохранение
+        function saveSofts(data) {
+            localStorage.setItem('softs', JSON.stringify(data));
+            renderAll();
+        }
+
+        function saveManuals(data) {
+            localStorage.setItem('manuals', JSON.stringify(data));
+            renderAll();
+        }
+
+        function saveGiveaways(data) {
+            localStorage.setItem('giveaways', JSON.stringify(data));
+            renderAll();
+        }
+
+        // Отрисовка
+        function renderSofts() {
+            let softs = loadSofts();
+            let container = document.getElementById('softsContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            softs.forEach(item => {
+                container.innerHTML += `
+                    <div class="soft-card">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        <a href="${item.link}" class="soft-link" target="_blank">скачать</a>
+                    </div>
+                `;
+            });
+        }
+
+        function renderManuals() {
+            let manuals = loadManuals();
+            let container = document.getElementById('manualsContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            manuals.forEach(item => {
+                container.innerHTML += `
+                    <div class="manual-item">
+                        <h3>📘 ${item.title}</h3>
+                        <p>${item.text}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function renderGiveaways() {
+            let gifts = loadGiveaways();
+            let container = document.getElementById('giveawaysContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            gifts.forEach(item => {
+                container.innerHTML += `
+                    <div class="giveaway-item">
+                        <div class="giveaway-badge">РОЗЫГРЫШ</div>
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminSofts() {
+            let softs = loadSofts();
+            let list = document.getElementById('softsAdminList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            softs.forEach((item, index) => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <span><b>${item.name}</b> — ${item.desc} (<a href="${item.link}" target="_blank">ссылка</a>)</span>
+                        <button class="delete-btn" onclick="deleteSoft(${index})">удалить</button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminManuals() {
+            let manuals = loadManuals();
+            let list = document.getElementById('manualsAdminList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            manuals.forEach((item, index) => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <span><b>${item.title}</b> — ${item.text}</span>
+                        <button class="delete-btn" onclick="deleteManual(${index})">удалить</button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminGifts() {
+            let gifts = loadGiveaways();
+            let list = document.getElementById('giftsAdminList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            gifts.forEach((item, index) => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <span><b>${item.title}</b> — ${item.desc}</span>
+                        <button class="delete-btn" onclick="deleteGift(${index})">удалить</button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAll() {
+            renderSofts();
+            renderManuals();
+            renderGiveaways();
+            renderAdminSofts();
+            renderAdminManuals();
+            renderAdminGifts();
+        }
+
+        // Удаление
+        window.deleteSoft = function(index) {
+            let softs = loadSofts();
+            softs.splice(index, 1);
+            saveSofts(softs);
+        };
+
+        window.deleteManual = function(index) {
+            let manuals = loadManuals();
+            manuals.splice(index, 1);
+            saveManuals(manuals);
+        };
+
+        window.deleteGift = function(index) {
+            let gifts = loadGiveaways();
+            gifts.splice(index, 1);
+            saveGiveaways(gifts);
+        };
+
+        // Добавление
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAll();
+
+            // Кнопки добавления
+            document.getElementById('addSoftBtn')?.addEventListener('click', function() {
+                let name = document.getElementById('softName').value.trim();
+                let desc = document.getElementById('softDesc').value.trim();
+                let link = document.getElementById('softLink').value.trim();
+                
+                if (name && desc && link) {
+                    let softs = loadSofts();
+                    softs.push({ name, desc, link });
+                    saveSofts(softs);
+                    
+                    document.getElementById('softName').value = '';
+                    document.getElementById('softDesc').value = '';
+                    document.getElementById('softLink').value = '';
+                } else {
+                    alert('Заполни все поля');
+                }
+            });
+
+            document.getElementById('addManualBtn')?.addEventListener('click', function() {
+                let title = document.getElementById('manualTitle').value.trim();
+                let text = document.getElementById('manualText').value.trim();
+                
+                if (title && text) {
+                    let manuals = loadManuals();
+                    manuals.push({ title, text });
+                    saveManuals(manuals);
+                    
+                    document.getElementById('manualTitle').value = '';
+                    document.getElementById('manualText').value = '';
+                } else {
+                    alert('Заполни все поля');
+                }
+            });
+
+            document.getElementById('addGiftBtn')?.addEventListener('click', function() {
+                let title = document.getElementById('giftTitle').value.trim();
+                let desc = document.getElementById('giftDesc').value.trim();
+                
+                if (title && desc) {
+                    let gifts = loadGiveaways();
+                    gifts.push({ title, desc });
+                    saveGiveaways(gifts);
+                    
+                    document.getElementById('giftTitle').value = '';
+                    document.getElementById('giftDesc').value = '';
+                } else {
+                    alert('Заполни все поля');
+                }
+            });
+
+            // Логин в админку
+            document.getElementById('loginBtn')?.addEventListener('click', function() {
+                let pass = document.getElementById('adminPass').value;
+                if (pass === 'ebalay') {
+                    document.getElementById('adminLogin').style.display = 'none';
+                    document.getElementById('adminPanel').style.display = 'block';
+                    renderAdminSofts();
+                    renderAdminManuals();
+                    renderAdminGifts();
+                } else {
+                    alert('Неверный пароль');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
